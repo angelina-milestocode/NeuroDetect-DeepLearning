@@ -2,6 +2,9 @@
 
 NeuroDetect is an academic research prototype for studying structural MRI patterns and longitudinal cognitive status in Alzheimer's disease. It is not a medical diagnostic device.
 
+# NeuroDetect-DeepLearning
+Deep Learning based Early Detection and Progression Prediction of Neurodegenerative Diseases using Brain MRI and Clinical Data.
+
 ## Current phase
 
 The project includes setup configuration, privacy rules, a synthetic metadata fixture, a canonical metadata validator, and documentation of verified versus unverified OASIS-2 facts. No OASIS-2 data has been downloaded or accessed, and no model has been trained.
