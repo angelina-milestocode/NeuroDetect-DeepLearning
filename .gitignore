@@ -1,0 +1,78 @@
+# Python environments and bytecode
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Test, lint, type-check, and coverage artifacts
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Secrets and local environment configuration
+.env
+.env.*
+!.env.example
+
+# Notebooks and editor/OS temporary files
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# MRI and other potentially identifying imaging data
+*.nii
+*.nii.gz
+*.dcm
+*.dicom
+*.mha
+*.mhd
+*.nrrd
+*.img
+*.hdr
+*.tar
+*.tar.gz
+
+# Participant-level and derived tabular data
+data/
+datasets/
+processed_data/
+participant_data/
+*.csv
+*.csv.gz
+*.tsv
+*.tsv.gz
+*.xlsx
+*.xls
+*.parquet
+
+# Model weights, checkpoints, and generated experiment artifacts
+checkpoints/
+artifacts/
+runs/
+logs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.pkl
+*.pickle
+
+# Local configuration overrides
+configs/config.local.yaml
+configs/model_config.local.yaml

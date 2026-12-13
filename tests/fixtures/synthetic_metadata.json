@@ -1,0 +1,99 @@
+{
+  "schema_version": "1",
+  "data_origin": "synthetic",
+  "participants": [
+    {
+      "participant_key": "SYNTH-001",
+      "visits": [
+        {
+          "visit_key": "SYNTH-001-V01",
+          "visit_order": 1,
+          "age_years": 72,
+          "recorded_sex": "female",
+          "source_diagnosis": "synthetic_status_a",
+          "project_target": null,
+          "diagnosis_mapping_status": "not_mapped",
+          "clinical_measurements": {
+            "synthetic_measure_1": 24.0
+          },
+          "image_reference": "synthetic://SYNTH-001/V01"
+        },
+        {
+          "visit_key": "SYNTH-001-V02",
+          "visit_order": 2,
+          "age_years": 73,
+          "recorded_sex": "female",
+          "source_diagnosis": "synthetic_status_a",
+          "project_target": null,
+          "diagnosis_mapping_status": "not_mapped",
+          "clinical_measurements": {
+            "synthetic_measure_1": 23.5
+          },
+          "image_reference": "synthetic://SYNTH-001/V02"
+        }
+      ]
+    },
+    {
+      "participant_key": "SYNTH-002",
+      "visits": [
+        {
+          "visit_key": "SYNTH-002-V01",
+          "visit_order": 1,
+          "age_years": 68,
+          "recorded_sex": "male",
+          "source_diagnosis": "synthetic_status_b",
+          "project_target": null,
+          "diagnosis_mapping_status": "not_mapped",
+          "clinical_measurements": {
+            "synthetic_measure_1": null
+          },
+          "image_reference": "synthetic://SYNTH-002/V01"
+        }
+      ]
+    },
+    {
+      "participant_key": "SYNTH-003",
+      "visits": [
+        {
+          "visit_key": "SYNTH-003-V01",
+          "visit_order": 1,
+          "age_years": 81,
+          "recorded_sex": "female",
+          "source_diagnosis": "synthetic_status_a",
+          "project_target": null,
+          "diagnosis_mapping_status": "not_mapped",
+          "clinical_measurements": {
+            "synthetic_measure_1": 19.0
+          },
+          "image_reference": "synthetic://SYNTH-003/V01"
+        },
+        {
+          "visit_key": "SYNTH-003-V02",
+          "visit_order": 2,
+          "age_years": 82,
+          "recorded_sex": "male",
+          "source_diagnosis": "synthetic_status_b",
+          "project_target": null,
+          "diagnosis_mapping_status": "not_mapped",
+          "clinical_measurements": {
+            "synthetic_measure_1": 18.5
+          },
+          "image_reference": "synthetic://SYNTH-003/V02"
+        },
+        {
+          "visit_key": "SYNTH-003-V03",
+          "visit_order": 3,
+          "age_years": 83,
+          "recorded_sex": "male",
+          "source_diagnosis": "synthetic_status_b",
+          "project_target": null,
+          "diagnosis_mapping_status": "not_mapped",
+          "clinical_measurements": {
+            "synthetic_measure_1": 18.0
+          },
+          "image_reference": "synthetic://SYNTH-003/V03"
+        }
+      ]
+    }
+  ]
+}

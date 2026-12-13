@@ -1,0 +1,32 @@
+project:
+  name: NeuroDetect
+  phase: 3
+  disclaimer: "Academic research prototype; not a medical diagnostic device."
+
+reproducibility:
+  seed: 42
+
+paths:
+  # Resolve these environment-variable references in application code.
+  # Both locations must be outside the Git repository.
+  data_root: "${NEURODETECT_DATA_ROOT}"
+  output_root: "${NEURODETECT_OUTPUT_DIR}"
+
+dataset:
+  source: OASIS-2
+  metadata_schema_version: "1"
+  target_field: null
+  target_mapping_status: unverified
+  image_format: unverified
+
+preprocessing:
+  image_size: [224, 224]
+  slice_selection: unverified
+  intensity_normalization: unverified
+
+training:
+  enabled: false
+  device: auto
+  batch_size: 8
+  max_epochs: 30
+  num_workers: 0

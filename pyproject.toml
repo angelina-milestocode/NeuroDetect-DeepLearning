@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurodetect"
+version = "0.1.0"
+description = "Academic research prototype for MRI-based Alzheimer's disease analysis"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.8",
+    "nibabel>=5.2",
+    "numpy>=1.26,<3",
+    "pandas>=2.1",
+    "Pillow>=10",
+    "PyYAML>=6.0",
+    "scikit-learn>=1.4",
+    "seaborn>=0.13",
+    "streamlit>=1.31",
+    "torch>=2.2",
+    "torchvision>=0.17",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.3",
+]
+notebooks = [
+    "jupyter>=1.0",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
