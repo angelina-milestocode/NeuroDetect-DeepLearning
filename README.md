@@ -7,7 +7,7 @@ Deep Learning based Early Detection and Progression Prediction of Neurodegenerat
 
 ## Current phase
 
-Mendeley dataset audit complete. The extracted data contains 12,800 readable JPEG files across four balanced class folders, with 3,200 images per class. Every image is 176×208 and grayscale. No exact duplicate files or unreadable images were found, and no source/participant identifiers were found in the extracted structure. Preprocessing and model training have not started.
+Mendeley dataset audit and preprocessing complete. A seed-42 70/15/15 image-level split, custom CNN, ResNet18 scaffolding, training, evaluation, Grad-CAM, and Streamlit components are implemented. Full held-out results are available.
 
 ## Local setup (Windows PowerShell in VS Code)
 
@@ -23,6 +23,14 @@ python -m unittest discover -s tests -v
 python scripts\validate_dataset.py --metadata-json tests\fixtures\synthetic_metadata.json
 python scripts\validate_dataset.py --scan-records-json tests\fixtures\synthetic_scan_metadata.json --known-group-label SYNTH_GROUP_A --known-group-label SYNTH_GROUP_B
 python scripts\validate_phase3.py
+python scripts\demo_preprocessing.py --dataset-root "$env:NEURODETECT_DATA_ROOT\augmented_data" --output "$env:NEURODETECT_OUTPUT_DIR\preprocessing_demo.jpg"
+python scripts\prepare_dataset.py --seed 42
+python scripts\train.py --model cnn --device cpu --epochs 30 --batch-size 8
+python scripts\train.py --model resnet18 --device cpu --epochs 30 --batch-size 8
+python scripts\evaluate.py --model cnn --checkpoint "$env:NEURODETECT_OUTPUT_DIR\models\cnn\cnn_best.pt"
+python scripts\evaluate.py --model resnet18 --checkpoint "$env:NEURODETECT_OUTPUT_DIR\models\resnet18\resnet18_best.pt"
+python scripts\generate_gradcam.py --checkpoint "$env:NEURODETECT_OUTPUT_DIR\models\resnet18\resnet18_best.pt"
+python -m streamlit run app\streamlit_app.py
 ```
 
 If PowerShell blocks virtual-environment activation, use the Python executable directly:
@@ -34,6 +42,14 @@ If PowerShell blocks virtual-environment activation, use the Python executable d
 .\.venv\Scripts\python.exe scripts\validate_dataset.py --metadata-json tests\fixtures\synthetic_metadata.json
 .\.venv\Scripts\python.exe scripts\validate_dataset.py --scan-records-json tests\fixtures\synthetic_scan_metadata.json --known-group-label SYNTH_GROUP_A --known-group-label SYNTH_GROUP_B
 .\.venv\Scripts\python.exe scripts\validate_phase3.py
+.\.venv\Scripts\python.exe scripts\demo_preprocessing.py --dataset-root "$env:NEURODETECT_DATA_ROOT\augmented_data" --output "$env:NEURODETECT_OUTPUT_DIR\preprocessing_demo.jpg"
+.\.venv\Scripts\python.exe scripts\prepare_dataset.py --seed 42
+.\.venv\Scripts\python.exe scripts\train.py --model cnn --device cpu --epochs 30 --batch-size 8
+.\.venv\Scripts\python.exe scripts\train.py --model resnet18 --device cpu --epochs 30 --batch-size 8
+.\.venv\Scripts\python.exe scripts\evaluate.py --model cnn --checkpoint "$env:NEURODETECT_OUTPUT_DIR\models\cnn\cnn_best.pt"
+.\.venv\Scripts\python.exe scripts\evaluate.py --model resnet18 --checkpoint "$env:NEURODETECT_OUTPUT_DIR\models\resnet18\resnet18_best.pt"
+.\.venv\Scripts\python.exe scripts\generate_gradcam.py --checkpoint "$env:NEURODETECT_OUTPUT_DIR\models\resnet18\resnet18_best.pt"
+.\.venv\Scripts\python.exe -m streamlit run app\streamlit_app.py
 ```
 
 PyTorch wheels depend on the operating system and hardware. If the default installation does not match the intended CPU/GPU environment, select the appropriate command from the official [PyTorch installation guide](https://pytorch.org/get-started/locally/) before installing the remaining requirements.

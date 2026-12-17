@@ -1,8 +1,8 @@
 # Project Status
 
 **Project:** NeuroDetect  
-**Current phase:** Mendeley Phase 1 — Dataset Audit Complete; Phase 2 Preprocessing Pending
-**Status:** The Mendeley audit is complete; preprocessing and model training remain pending
+**Current phase:** Mendeley Implementation Complete — One-Epoch CPU Baselines Verified
+**Status:** Audit, preprocessing, splitting, two models, held-out evaluation, Grad-CAM, dashboard, and documentation are implemented. Final 30-epoch optimization is optional for stronger results.
 
 ## Phase 1 completed
 
@@ -98,3 +98,79 @@ Start Mendeley Phase 2: preprocessing and a reproducible stratified 70/15/15 ima
 - Complete synthetic suite: **28 tests passed**.
 - Real audit: **12,800 images**, **0 corrupted**, **0 exact duplicates**.
 - Aggregate reports: `reports/dataset_audit.txt` and `reports/dataset_audit.json`.
+
+## Mendeley Phase 2 — Preprocessing completed
+
+- [x] Added environment-aware Mendeley dataset loading.
+- [x] Added stable class-name-to-label mapping.
+- [x] Added 224×224 resizing and grayscale-to-RGB conversion.
+- [x] Added ImageNet normalization for pretrained model compatibility.
+- [x] Added separate modest training transforms and deterministic evaluation transforms.
+- [x] Added corrupted-image handling and synthetic preprocessing tests.
+- [x] Added a preprocessing demonstration script.
+
+## Mendeley Phase 2 verification
+
+- Focused preprocessing tests: **6 passed**.
+- PyTorch/torchvision dependencies: installed and tested through synthetic tensor loading.
+- Real dataset training was not started.
+
+## Mendeley Phase 3 — Dataset splitting completed
+
+- [x] Added reproducible 70/15/15 stratified image-level splitting.
+- [x] Added exact SHA-256 duplicate grouping.
+- [x] Added split-manifest and split-audit generation outside Git.
+- [x] Added synthetic leakage, reproducibility, uniqueness, and class-presence tests.
+- [x] Generated and audited the real Mendeley manifest with seed 42.
+
+## Mendeley Phase 3 verification
+
+- Focused Phase 2/3 tests: **10 passed**.
+- Real manifest: **12,800 unique paths**, **8,959 train**, **1,920 validation**, **1,921 test**.
+- Exact duplicate groups in the audited extracted dataset: **0**.
+- Every split contains all four classes.
+- The split is explicitly documented as image-level, not patient-independent.
+
+## Mendeley Phase 4–6 — CNN, ResNet18, and training pipeline
+
+- [x] Added custom CNN implementation and synthetic forward-pass tests.
+- [x] Added ResNet18 transfer-learning setup with explicit pretrained-weight status and frozen-feature option.
+- [x] Added reusable training, validation, early stopping, checkpoint, and history utilities.
+- [x] Added `scripts/train.py` with CPU/auto device selection and smoke-test support.
+- [x] Ran a one-batch real CNN smoke test successfully on the external split manifest.
+
+## Mendeley Phase 4–6 verification
+
+- Custom CNN tests: **2 passed**.
+- ResNet18 tests: **1 passed**.
+- Training utility tests: **3 passed**.
+- Real CNN smoke run: 1 epoch, 1 train batch, 1 validation batch, checkpoint saved outside Git.
+- The smoke metrics are not evidence of model performance.
+
+## Mendeley Phase 7–9 — Evaluation, Grad-CAM, and dashboard
+
+- [x] Added multiclass held-out evaluation metrics and confusion-matrix output.
+- [x] Added synthetic evaluation tests.
+- [x] Added ResNet18 Grad-CAM implementation and synthetic output-shape test.
+- [x] Added `scripts/generate_gradcam.py`.
+- [x] Added a local Streamlit dashboard with missing-checkpoint handling.
+- [x] Streamlit startup smoke test passed on port 8501.
+
+## Mendeley quality verification
+
+- Complete synthetic suite: **47 tests passed**.
+- No actual CNN/ResNet18 test metrics are reported until full training and held-out evaluation complete.
+
+## Mendeley bounded training results
+
+- Custom CNN: **49.97% test accuracy**, **49.30% macro F1**, **81.76% macro ROC-AUC OVR**.
+- ResNet18: pretrained ImageNet weights loaded; **69.18% test accuracy**, **69.63% macro F1**, **90.14% macro ROC-AUC OVR**.
+- Both runs used **1 CPU epoch** and are not final optimized 30-epoch training results.
+- Grad-CAM examples were generated outside Git for all four test-class folders.
+
+## Later phases
+
+- Held-out evaluation and actual metrics.
+- Grad-CAM explainability.
+- Streamlit demonstration.
+- Final documentation and privacy review.

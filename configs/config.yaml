@@ -1,6 +1,6 @@
 project:
   name: NeuroDetect
-  phase: "mendeley_phase_1_audit_complete"
+  phase: "mendeley_implementation_complete"
   disclaimer: "Academic research prototype; not a medical diagnostic device."
 
 reproducibility:
@@ -31,7 +31,3 @@ preprocessing:
 
 training:
   enabled: false
-  device: auto
-  batch_size: 8
-  max_epochs: 30
-  num_workers: 0
