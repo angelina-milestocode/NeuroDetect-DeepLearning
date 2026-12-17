@@ -1,8 +1,8 @@
 # Project Status
 
 **Project:** NeuroDetect  
-**Current phase:** Phase 3 — Preprocessing Preparation (blocked on authorized local OASIS-2 files)  
-**Status:** Complete for public documentation and synthetic validation; local-file verification remains a blocker before preprocessing
+**Current phase:** Mendeley Phase 1 — Dataset Audit Complete; Phase 2 Preprocessing Pending
+**Status:** The Mendeley audit is complete; preprocessing and model training remain pending
 
 ## Phase 1 completed
 
@@ -60,7 +60,12 @@
 
 ## Later phases
 
-- Patient-grouped classification, evaluation, progression analysis, Grad-CAM, and dashboard have not started.
+- Mendeley preprocessing and split implementation.
+- Custom CNN and ResNet18 training.
+- Held-out evaluation and actual metrics.
+- Grad-CAM explainability.
+- Streamlit demonstration.
+- Final documentation and privacy review.
 
 ## Known limitations and decisions
 
@@ -70,8 +75,26 @@
 - The paper describes distribution in NIfTI-1 format; the user's actual archive contents and file-to-visit mapping remain unverified.
 - No model has been trained; no predictions or experimental metrics exist.
 - The progression model is conditional on a future eligible-sequence and sample-size audit; descriptive analysis may be the defensible outcome.
-- The current workspace has not been initialized as a Git repository.
 
 ## Next step
 
-Wait for user approval before Phase 3. The user should first verify the downloaded files locally and share only non-participant documentation details if needed. Do not request workbook rows, participant identifiers, file paths containing IDs, image headers, or scans.
+Start Mendeley Phase 2: preprocessing and a reproducible stratified 70/15/15 image-level split. Preserve the OASIS work as historical documentation. Do not claim patient-independent generalization because source/patient identifiers are unavailable.
+
+## Mendeley Phase 1 — Dataset Audit
+
+- [x] Located the original archive and extracted dataset without modifying or moving the archive.
+- [x] Verified 12,800 readable JPEG files in four class folders.
+- [x] Verified 3,200 images per class.
+- [x] Verified all images are 176×208 grayscale JPEGs.
+- [x] Verified zero corrupted/unreadable files.
+- [x] Verified zero byte-for-byte duplicate files.
+- [x] Found no participant, source-image, or scan identifiers in the extracted structure.
+- [x] Added an aggregate audit script and synthetic audit tests.
+- [ ] Implement preprocessing and a defensible split after documenting provenance limitations.
+
+## Mendeley Phase 1 verification
+
+- Synthetic audit tests: **2 tests passed**.
+- Complete synthetic suite: **28 tests passed**.
+- Real audit: **12,800 images**, **0 corrupted**, **0 exact duplicates**.
+- Aggregate reports: `reports/dataset_audit.txt` and `reports/dataset_audit.json`.

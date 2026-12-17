@@ -40,7 +40,8 @@ class PhaseOneSetupTests(unittest.TestCase):
         config = (ROOT / "configs" / "config.yaml").read_text(encoding="utf-8")
         self.assertIn('"${NEURODETECT_DATA_ROOT}"', config)
         self.assertIn('"${NEURODETECT_OUTPUT_DIR}"', config)
-        self.assertIn("target_mapping_status: unverified", config)
+        self.assertIn("source: \"Mendeley Alzheimer's MRI 4-Classes Dataset\"", config)
+        self.assertIn("target_mapping_status: directory_verified", config)
         self.assertNotIn("D:\\NeuroDetect_Data", config)
 
     def test_project_declares_supported_python_and_setup_dependencies(self) -> None:

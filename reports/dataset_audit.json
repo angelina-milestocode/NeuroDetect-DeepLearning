@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-17T16:56:43.753396+00:00",
+  "dataset_root": "C:\\NeuroDetect_Dataset\\MRI_Data\\augmented_data",
+  "expected_classes": [
+    "NonDemented",
+    "VeryMildDemented",
+    "MildDemented",
+    "ModerateDemented"
+  ],
+  "actual_directories": [
+    "MildDemented",
+    "ModerateDemented",
+    "NonDemented",
+    "VeryMildDemented"
+  ],
+  "missing_expected_classes": [],
+  "unexpected_directories": [],
+  "class_counts": {
+    "NonDemented": 3200,
+    "VeryMildDemented": 3200,
+    "MildDemented": 3200,
+    "ModerateDemented": 3200
+  },
+  "total_image_files": 12800,
+  "extension_counts": {
+    ".jpg": 12800
+  },
+  "dimension_counts": {
+    "176x208": 12800
+  },
+  "mode_counts": {
+    "L": 12800
+  },
+  "corrupted_count": 0,
+  "exact_duplicate_group_count": 0,
+  "exact_duplicate_extra_count": 0,
+  "perceptual_hash_collision_extra_count": 5248625,
+  "limitations": [
+    "No source-image, scan, or participant identifiers were assumed.",
+    "Exact and coarse perceptual-hash checks cannot prove all augmented relationships.",
+    "Coarse perceptual-hash collisions are not reliable near-duplicate evidence and are not used for splitting."
+  ]
+}

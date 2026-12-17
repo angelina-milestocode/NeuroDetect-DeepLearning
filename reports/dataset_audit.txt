@@ -1,0 +1,39 @@
+Mendeley Alzheimer's MRI 4-Class Dataset Audit
+Generated (UTC): 2026-12-17T16:56:43.753396+00:00
+Verified extraction root: C:\NeuroDetect_Dataset\MRI_Data\augmented_data
+
+VERIFIED FROM FILES
+Total image files: 12800
+Class counts:
+  NonDemented: 3200
+  VeryMildDemented: 3200
+  MildDemented: 3200
+  ModerateDemented: 3200
+Extensions: {'.jpg': 12800}
+Dimensions: {'176x208': 12800}
+Pillow modes: {'L': 12800}
+Corrupted/unreadable files: 0
+Exact duplicate groups: 0
+Exact duplicate extra files: 0
+Coarse perceptual-hash collision extra count (not used as duplicate evidence): 5248625
+
+DIRECTORY CHECK
+Actual directories: ['MildDemented', 'ModerateDemented', 'NonDemented', 'VeryMildDemented']
+Missing expected classes: []
+Unexpected directories: []
+
+LIMITATIONS
+- No source-image, scan, or participant identifiers were assumed.
+- Exact and coarse perceptual-hash checks cannot prove all augmented relationships.
+- Coarse perceptual-hash collisions are not reliable near-duplicate evidence and are not used for splitting.
+
+PAGE/DATASET-DESCRIPTION FACTS
+- Mendeley description reports 12,800 preprocessed and augmented images across 4 classes.
+- It reports 3,200 images per class.
+- It names ADNI as the original MRI source and reports Kaggle/Mendeley acquisition context.
+- Random rotations, translations, and brightness adjustments are described as augmentation methods.
+
+NOT VERIFIED
+- Independent patient/scan provenance.
+- Participant identifiers or source-image identifiers.
+- Licensing beyond the Mendeley record until the supplied documentation is independently checked.

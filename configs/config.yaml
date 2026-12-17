@@ -1,6 +1,6 @@
 project:
   name: NeuroDetect
-  phase: 3
+  phase: "mendeley_phase_1_audit_complete"
   disclaimer: "Academic research prototype; not a medical diagnostic device."
 
 reproducibility:
@@ -13,11 +13,16 @@ paths:
   output_root: "${NEURODETECT_OUTPUT_DIR}"
 
 dataset:
-  source: OASIS-2
+  source: "Mendeley Alzheimer's MRI 4-Classes Dataset"
   metadata_schema_version: "1"
-  target_field: null
-  target_mapping_status: unverified
-  image_format: unverified
+  target_field: class_directory
+  target_mapping_status: directory_verified
+  class_names:
+    - NonDemented
+    - VeryMildDemented
+    - MildDemented
+    - ModerateDemented
+  image_format: "JPEG 176x208 grayscale"
 
 preprocessing:
   image_size: [224, 224]

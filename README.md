@@ -7,7 +7,7 @@ Deep Learning based Early Detection and Progression Prediction of Neurodegenerat
 
 ## Current phase
 
-The project includes setup configuration, privacy rules, a synthetic metadata fixture, a canonical metadata validator, and documentation of verified versus unverified OASIS-2 facts. No OASIS-2 data has been downloaded or accessed, and no model has been trained.
+Mendeley dataset audit complete. The extracted data contains 12,800 readable JPEG files across four balanced class folders, with 3,200 images per class. Every image is 176×208 and grayscale. No exact duplicate files or unreadable images were found, and no source/participant identifiers were found in the extracted structure. Preprocessing and model training have not started.
 
 ## Local setup (Windows PowerShell in VS Code)
 
