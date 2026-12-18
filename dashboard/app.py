@@ -15,7 +15,7 @@ st.error(
 )
 
 st.title("NeuroDetect — Synthetic-First Dashboard Prototype")
-st.caption("Branch: feat/synthetic-dashboard | Synthetic data only (no raw or participant data)")
+st.caption("Synthetic data only (no raw or participant data)")
 
 # Project workflow overview
 st.header("Project Workflow Overview")
@@ -27,7 +27,7 @@ workflow_df = pd.DataFrame(
         {"Phase": "9–10", "Stage": "Dashboard Demo & Final Report", "Status": "Prototype In Progress"},
     ]
 )
-st.dataframe(workflow_df, use_container_width=True, hide_index=True)
+st.dataframe(workflow_df, width="stretch", hide_index=True)
 
 # Synthetic sample explorer
 st.header("Synthetic Sample Explorer (Placeholder)")
@@ -52,5 +52,5 @@ with col2:
         synthetic_slice,
         caption=f"Synthetic placeholder slice for {sample_id} (not real MRI data)",
         clamp=True,
-        use_container_width=True,
+        width="stretch",
     )
