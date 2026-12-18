@@ -14,6 +14,13 @@ st.error(
     "No trained model results or real patient/participant predictions are shown yet."
 )
 
+with st.sidebar:
+    st.info(
+        "**App Scope:** This dashboard is the **synthetic-first, zero-checkpoint** "
+        "research demo (no `torch.load` required). For trained Mendeley checkpoint "
+        "inference (`cnn` / `resnet18`), run `app/streamlit_app.py` instead."
+    )
+
 st.title("NeuroDetect — Synthetic-First Dashboard Prototype")
 st.caption("Synthetic data only (no raw or participant data)")
 
